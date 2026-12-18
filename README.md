@@ -96,6 +96,12 @@ Reproducible via `python benchmarks/run_benchmarks.py` (raw output committed in 
 
 ---
 
+## Methodology & Limitations
+
+- The 1,200 payloads are **generated from templates** in `benchmarks/run_benchmarks.py` (`build_benchmark_corpus`), covering the same attack families the rules were written for. The 100% TPR / 0% FPR result is therefore a **regression baseline**, not evidence of generalization to unseen or paraphrased attacks.
+- Detection is rule-based with a noisy-OR risk score; there is no ML classifier.
+- Latency is measured in-process on a single Windows workstation (Python 3.10), excluding network overhead.
+- Next steps: evaluate on public suites (e.g. garak, JailbreakBench), add a small classifier for paraphrased attacks, and buffer placeholders for streaming rehydration.
 ## Quickstart
 
 ### 1. Python Guardrail Engine, Tests & FastAPI Gateway
