@@ -1,0 +1,29 @@
+# Node / Vite
+node_modules/
+dist/
+web/node_modules/
+web/dist/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+
+# Environment & OS
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Explicitly tracked artifacts (never ignore)
+!package-lock.json
+!web/package-lock.json
+!benchmarks/results.json
