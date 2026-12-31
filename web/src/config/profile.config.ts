@@ -1,10 +1,9 @@
 /**
- * Centralized Author Identity & Flagship Suite Configuration.
- * Updating any handle, affiliation, or URL here propagates across the entire UI.
+ * Centralized Author Identity & Suite Navigation Configuration.
  */
 
 export interface SuiteProjectLink {
-  id: 'aegis-flow' | 'prism-rag' | 'sentinel-eval';
+  id: 'kv-lab' | 'trace-diff' | 'aegis-flow' | 'prism-rag' | 'sentinel-eval';
   name: string;
   tagline: string;
   liveUrl: string;
@@ -13,10 +12,12 @@ export interface SuiteProjectLink {
 }
 
 export const PROFILE_CONFIG = {
+  displayName: 'MA ZIYE',
   authorName: 'MA ZIYE',
   githubHandle: 'MAZIYEkd',
+  alternateHandle: 'bbchanchannel',
   secondaryHandle: 'bbchanchannel',
-  affiliation: 'M.S. @ Kyushu University',
+  affiliation: 'M.S. Student @ Kyushu University',
   portfolioHubUrl: 'https://maziyekd.github.io/',
   githubProfileUrl: 'https://github.com/MAZIYEkd',
   repoUrl: 'https://github.com/MAZIYEkd/sentinel-eval',
@@ -24,23 +25,37 @@ export const PROFILE_CONFIG = {
   version: 'v1.0.0',
   suiteProjects: [
     {
+      id: 'kv-lab',
+      name: 'kv-lab',
+      tagline: 'KV Cache & Attention Memory Lab',
+      liveUrl: 'https://maziyekd.github.io/kv-lab/',
+      repoUrl: 'https://github.com/MAZIYEkd/kv-lab',
+    },
+    {
+      id: 'trace-diff',
+      name: 'trace-diff',
+      tagline: 'Execution Trace Diff Inspector',
+      liveUrl: 'https://maziyekd.github.io/trace-diff/',
+      repoUrl: 'https://github.com/MAZIYEkd/trace-diff',
+    },
+    {
       id: 'aegis-flow',
-      name: 'Aegis-Flow',
+      name: 'aegis-flow',
       tagline: 'Fault-Tolerant Multi-Agent Orchestrator',
       liveUrl: 'https://maziyekd.github.io/aegis-flow/',
       repoUrl: 'https://github.com/MAZIYEkd/aegis-flow',
     },
     {
       id: 'prism-rag',
-      name: 'Prism-RAG',
+      name: 'prism-rag',
       tagline: 'Hybrid Graph-Vector Retrieval Studio',
       liveUrl: 'https://maziyekd.github.io/prism-rag/',
       repoUrl: 'https://github.com/MAZIYEkd/prism-rag',
     },
     {
       id: 'sentinel-eval',
-      name: 'Sentinel-Eval',
-      tagline: 'Sub-2ms LLM Guardrail Firewall & Eval Harness',
+      name: 'sentinel-eval',
+      tagline: 'Deterministic LLM Guardrail Firewall & Regression Harness',
       liveUrl: 'https://maziyekd.github.io/sentinel-eval/',
       repoUrl: 'https://github.com/MAZIYEkd/sentinel-eval',
       current: true,
