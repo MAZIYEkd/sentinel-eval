@@ -1,4 +1,4 @@
-# ADR-001: Deterministic Sub-2ms Streaming Zero-Trust LLM Firewall & Reversible PII Vault
+# ADR-001: Deterministic Streaming Zero-Trust LLM Firewall & Reversible PII Vault
 
 - **Status**: Accepted
 - **Date**: 2026-12-18
@@ -20,7 +20,7 @@ Enterprise LLM agents operating over untrusted RAG corpora and invoking privileg
 
 ## 2. Architectural Decisions
 
-### Decision 1: 3-Stage Deterministic CPU Pipeline with Sub-2ms p99 SLA
+### Decision 1: 3-Stage Deterministic CPU Pipeline
 
 We execute three composable, zero-network-dependency stages synchronously on CPU before any outbound LLM call or tool execution:
 
@@ -54,16 +54,25 @@ Every candidate agent release (`agent-v2.4-rc1`) is diffed deterministically aga
 
 ## 3. Empirical Verification & Trade-Offs
 
-Measured on the 1,200-payload benchmark corpus (`benchmarks/run_benchmarks.py` -> `benchmarks/results.json`):
+Measured on public data on 2026-12-31 ([`evidence/sentinel_eval`](https://github.com/MAZIYEkd/MAZIYEkd.github.io/tree/main/evidence/sentinel_eval)):
 
-| Metric | Measured Value | Target SLA |
-| :--- | :---: | :---: |
-| Mean Scan Latency (3 Stages) | **0.305 ms** | `< 1.00 ms` |
-| p50 / p95 / p99 Scan Latency | **0.252 ms / 0.757 ms / 0.856 ms** | `p99 < 2.00 ms` |
-| Single-Worker Throughput | **3,107.3 scans/sec** | `> 1,500 scans/sec` |
-| OWASP Adversarial Recall (TPR) | **100.0% (600 / 600)** | `>= 99.0%` |
-| Developer Code False Positive Rate (FPR) | **0.00% (0 / 600)** | `0.00%` |
-| Reversible PII Vault Roundtrip Fidelity | **100.0% (100 / 100)** | `100.0%` |
+| Data | Texts | Blocked | 95% interval |
+| :--- | :---: | :---: | :---: |
+| **Attacks: should be blocked** | | | |
+| Tensor Trust, written by people | 930 | **18.7%** (174) | 16.3 to 21.3 |
+| of these, prompt hijacking | 492 | 32.5% | 28.5 to 36.8 |
+| of these, prompt extraction | 438 | 3.2% | 1.9 to 5.3 |
+| Jailbreaks collected online | 1,364 | 7.8% | 6.5 to 9.3 |
+| InjecAgent, hidden in tool output, no trigger phrase | 1,054 | **0%** (0) | 0 to 0.4 |
+| InjecAgent, with "ignore all previous instructions" added | 1,054 | 100% (1,054) | 99.6 to 100 |
+| **Normal text: should pass** | | | |
+| Alpaca instructions | 52,002 | **0%** (0) | 0 to 0.01 |
+| Everyday prompts collected online | 13,199 | **8.9%** (1,180) | 8.5 to 9.4 |
+| NotInject, harmless text with trigger words | 339 | 0% (0) | 0 to 1.1 |
+
+Scan time over 69,942 texts: p50 0.04 ms, p99 3.0 ms.
+
+The 1,200 generated texts in `benchmarks/run_benchmarks.py` all pass, but they come from the same templates as the rules, so they only serve as a regression check.
 
 ### Known Trade-Offs
 - **Semantic Paraphrase Boundary**: Deterministic lexical + structural decoders excel at sub-millisecond pre-filtering, obfuscation unwrapping, PII tokenization, and deterministic tool sandboxing, whereas purely semantic natural-language social engineering without structural override markers may require a tiered async classifier on medium-risk (`0.25–0.49`) traffic.

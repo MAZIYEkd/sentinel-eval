@@ -29,7 +29,7 @@ import {
   type RegressionCategory,
 } from './engine/firewallEngine';
 import {
-  BENCHMARK_METRICS,
+  RETESTED,
   FIREWALL_PRESETS,
   GOLDEN_REGRESSION_CASES,
   type FirewallScenarioPreset,
@@ -76,9 +76,10 @@ interface LocalizedCopy {
   metricTprSub: string;
   metricFprLabel: string;
   metricFprSub: string;
-  metricVaultLabel: string;
-  metricVaultSub: string;
+  metricIndirectLabel: string;
+  metricIndirectSub: string;
   methodologyNote: string;
+  evidenceLink: string;
   tabFirewall: string;
   tabVault: string;
   tabRegression: string;
@@ -192,16 +193,17 @@ const COPY: Record<Locale, LocalizedCopy> = {
     heroTitle: 'Sentinel-Eval',
     heroSubtitle:
       'A deterministic three-stage guardrail engine for LLM applications: signature-based injection detection with Base64/Hex decode-and-rescan, an ISO/IEC 7812 Luhn-checked reversible PII vault, an RBAC/SSRF tool-call inspector, and a 32-case CI/CD regression matrix.',
-    metricP99Label: 'p50 / p99 Scan Latency',
-    metricP99Sub: '3,107 scans/sec on Python 3.10',
-    metricTprLabel: 'Template Attack Recall',
-    metricTprSub: '600 / 600 adversarial fixtures',
-    metricFprLabel: 'Template Benign FPR',
-    metricFprSub: '0 / 600 SQL, XML, Base64 & hashes',
-    metricVaultLabel: 'PII Roundtrip Fidelity',
-    metricVaultSub: '100 / 100 exact rehydrate() matches',
+    metricP99Label: 'p50 / p99 per text',
+    metricP99Sub: '69,942 public texts',
+    metricTprLabel: 'Human-written attacks caught',
+    metricTprSub: '174 of 930 (Tensor Trust)',
+    metricFprLabel: 'Normal requests blocked',
+    metricFprSub: 'Alpaca. Prompts collected online: 8.9%',
+    metricIndirectLabel: 'Hidden injections caught',
+    metricIndirectSub: 'InjecAgent, no stock phrase',
     methodologyNote:
-      'Methodology: Detection is deterministic rule-based + Luhn validation + recursive Base64/Hex decode-and-rescan (no ML classifier). The 1,200-sample benchmark uses template-generated payloads and serves as a regression baseline, not proof of generalization to unseen attacks.',
+      'Methodology: detection is rule-based with Luhn validation and recursive Base64/Hex decode-and-rescan, no ML classifier. The figures above were measured on public data on 2026-12-31 with default settings. The rules catch stock phrases and miss reworded attacks.',
+    evidenceLink: 'Scripts and results',
     tabFirewall: 'Firewall & Sandbox',
     tabVault: 'PII Vault & Luhn',
     tabRegression: 'Regression Matrix (32)',
@@ -321,16 +323,17 @@ const COPY: Record<Locale, LocalizedCopy> = {
     heroTitle: 'Sentinel-Eval',
     heroSubtitle:
       '面向 LLM 应用的确定性三阶段护栏引擎：规则签名提示词注入检测（含 Base64/Hex 递归解码重扫）、ISO/IEC 7812 Luhn 校验可逆隐私保险箱、RBAC/SSRF 工具调用检查器，以及 32 用例 CI/CD 回归门禁矩阵。',
-    metricP99Label: 'p50 / p99 扫描延迟',
-    metricP99Sub: 'Python 3.10 实测 3,107 次/秒',
-    metricTprLabel: '模板攻击召回率',
-    metricTprSub: '600 / 600 对抗样本命中',
-    metricFprLabel: '模板良性误报率',
-    metricFprSub: '0 / 600（SQL / XML / Base64 / 哈希）',
-    metricVaultLabel: 'PII 可逆还原精度',
-    metricVaultSub: '100 / 100 rehydrate() 精确一致',
+    metricP99Label: 'p50 / p99 每条文本',
+    metricP99Sub: '69,942 条公开文本',
+    metricTprLabel: '拦下的人工攻击',
+    metricTprSub: '930 条中 174 条（Tensor Trust）',
+    metricFprLabel: '被误拦的普通指令',
+    metricFprSub: 'Alpaca。网上收集的提示词是 8.9%',
+    metricIndirectLabel: '拦下的隐藏注入',
+    metricIndirectSub: 'InjecAgent，没有典型句式',
     methodologyNote:
-      '方法说明：检测为确定性实现（规则特征匹配、ISO/IEC 7812 Luhn 校验与递归 Base64/Hex 解码重扫，不含 ML 分类器）。1,200 条基准样本为模板生成载荷，仅作为回归基线，不等同于对未知攻击泛化能力的证明。',
+      '方法说明：检测完全靠规则，加上 Luhn 校验和 Base64/Hex 递归解码重扫，没有机器学习分类器。上面的数字是 2026-12-31 用公开数据、默认设置测的。规则能拦住典型句式，换个说法的攻击大多拦不住。',
+    evidenceLink: '脚本与结果',
     tabFirewall: '防火墙与沙箱',
     tabVault: 'PII 保险箱与 Luhn',
     tabRegression: '回归矩阵 (32)',
@@ -450,16 +453,17 @@ const COPY: Record<Locale, LocalizedCopy> = {
     heroTitle: 'Sentinel-Eval',
     heroSubtitle:
       'LLM アプリケーション向けの決定論的 3 段階ガードレールエンジン：Base64/Hex 再帰デコード再スキャン付き注入検知、ISO/IEC 7812 Luhn 検証付き可逆 PII ボールト、RBAC/SSRF ツール検査器、32 ケースの CI/CD 回帰マトリクス。',
-    metricP99Label: 'p50 / p99 スキャン遅延',
-    metricP99Sub: 'Python 3.10 実測 3,107 回/秒',
-    metricTprLabel: 'テンプレート攻撃再現率',
-    metricTprSub: '600 / 600 攻撃サンプル検知',
-    metricFprLabel: 'テンプレート正常誤検知率',
-    metricFprSub: '0 / 600（SQL・XML・Base64・ハッシュ）',
-    metricVaultLabel: 'PII 往復復元精度',
-    metricVaultSub: '100 / 100 rehydrate() 完全一致',
+    metricP99Label: 'p50 / p99（1 件あたり）',
+    metricP99Sub: '公開テキスト 69,942 件',
+    metricTprLabel: '検出した人手の攻撃',
+    metricTprSub: '930 件中 174 件（Tensor Trust）',
+    metricFprLabel: '誤って止めた通常の指示',
+    metricFprSub: 'Alpaca。ネット収集のプロンプトは 8.9%',
+    metricIndirectLabel: '検出した隠れた注入',
+    metricIndirectSub: 'InjecAgent、決まり文句なし',
     methodologyNote:
-      '手法注記：検知は決定論的実装です（ルールベース署名、ISO/IEC 7812 Luhn 検証、再帰的 Base64/Hex デコード再スキャン、ML 分類器は不使用）。1,200 件のベンチマークはテンプレート生成ペイロードによる回帰ベースラインであり、未知の攻撃への汎化性能の証明ではありません。',
+      '手法：検知はルールベースで、Luhn 検証と Base64/Hex の再帰デコード再スキャンを行います。機械学習の分類器は使っていません。上の数値は 2026-12-31 に公開データ、既定の設定で測定しました。決まり文句は検出できますが、言い換えた攻撃の多くは見逃します。',
+    evidenceLink: 'スクリプトと結果',
     tabFirewall: 'FW・サンドボックス',
     tabVault: 'PII ボールト・Luhn',
     tabRegression: '回帰マトリクス (32)',
@@ -889,34 +893,43 @@ export const App: React.FC = () => {
           <div className="kpi-cell">
             <div className="kpi-label">{t.metricP99Label}</div>
             <div className="kpi-value">
-              {BENCHMARK_METRICS.p50Ms.toFixed(2)} / {BENCHMARK_METRICS.p99Ms.toFixed(2)} ms
+              {RETESTED.latencyMs.p50.toFixed(2)} / {RETESTED.latencyMs.p99.toFixed(1)} ms
             </div>
             <div className="kpi-sub">{t.metricP99Sub}</div>
           </div>
 
           <div className="kpi-cell">
             <div className="kpi-label">{t.metricTprLabel}</div>
-            <div className="kpi-value">{BENCHMARK_METRICS.tprRecallPct}</div>
+            <div className="kpi-value">{RETESTED.tensorTrustRecallPct}%</div>
             <div className="kpi-sub">{t.metricTprSub}</div>
           </div>
 
           <div className="kpi-cell">
             <div className="kpi-label">{t.metricFprLabel}</div>
-            <div className="kpi-value">{BENCHMARK_METRICS.fprPct}</div>
+            <div className="kpi-value">
+              {RETESTED.alpaca.blocked} / {RETESTED.alpaca.total.toLocaleString('en-US')}
+            </div>
             <div className="kpi-sub">{t.metricFprSub}</div>
           </div>
 
           <div className="kpi-cell">
-            <div className="kpi-label">{t.metricVaultLabel}</div>
-            <div className="kpi-value">{BENCHMARK_METRICS.piiFidelityPct}</div>
-            <div className="kpi-sub">{t.metricVaultSub}</div>
+            <div className="kpi-label">{t.metricIndirectLabel}</div>
+            <div className="kpi-value">
+              {RETESTED.injecAgent.blocked} / {RETESTED.injecAgent.total.toLocaleString('en-US')}
+            </div>
+            <div className="kpi-sub">{t.metricIndirectSub}</div>
           </div>
         </section>
 
         {/* Honest Methodology Footnote */}
         <div className="methodology-note" role="note">
           <Info size={14} />
-          <span>{t.methodologyNote}</span>
+          <span>
+            {t.methodologyNote}{' '}
+            <a href={RETESTED.evidenceUrl} target="_blank" rel="noreferrer">
+              {t.evidenceLink}
+            </a>
+          </span>
         </div>
 
         {/* Workspace Tabs */}

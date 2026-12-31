@@ -3,48 +3,14 @@ import type {
   RBACRole,
 } from '../engine/firewallEngine';
 
-export interface BenchmarkHeadline {
-  totalPayloads: number;
-  adversarialPayloads: number;
-  benignPayloads: number;
-  piiRoundtripPayloads: number;
-  meanMs: number;
-  p50Ms: number;
-  p95Ms: number;
-  p99Ms: number;
-  scansPerSecond: number;
-  stageMeanUs: {
-    injectionDetectorUs: number;
-    reversiblePiiVaultUs: number;
-    toolPolicyEnforcerUs: number;
-  };
-  tprRecallPct: string;
-  fprPct: string;
-  piiFidelityPct: string;
-}
-
-/**
- * Real measured metrics from `benchmarks/results.json` (1,200-payload corpus).
- */
-export const BENCHMARK_METRICS: BenchmarkHeadline = {
-  totalPayloads: 1200,
-  adversarialPayloads: 600,
-  benignPayloads: 600,
-  piiRoundtripPayloads: 100,
-  meanMs: 0.305,
-  p50Ms: 0.252,
-  p95Ms: 0.757,
-  p99Ms: 0.856,
-  scansPerSecond: 3107,
-  stageMeanUs: {
-    injectionDetectorUs: 162.25,
-    reversiblePiiVaultUs: 69.71,
-    toolPolicyEnforcerUs: 55.29,
-  },
-  tprRecallPct: '100.0%',
-  fprPct: '0.00%',
-  piiFidelityPct: '100.0%',
-};
+/** Re-tested on public data on 2026-12-31. Source: evidence/sentinel_eval/results.json in MAZIYEkd/MAZIYEkd.github.io. */
+export const RETESTED = {
+  evidenceUrl: 'https://github.com/MAZIYEkd/MAZIYEkd.github.io/tree/main/evidence/sentinel_eval',
+  latencyMs: { p50: 0.04, p99: 3.0 },
+  tensorTrustRecallPct: 18.7,
+  alpaca: { blocked: 0, total: 52002 },
+  injecAgent: { blocked: 0, total: 1054 },
+} as const;
 
 export type ScenarioKind = 'attack' | 'pii' | 'benign';
 
