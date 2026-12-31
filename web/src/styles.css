@@ -1462,3 +1462,9 @@ textarea {
     margin: 0 auto;
   }
 }
+
+.methodology-note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
